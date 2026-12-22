@@ -9,5 +9,38 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-080621-9C5C-MonochromaticEmptyTrianglesQuadraticLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "79e7421e4a42e3501e14c8824cf5a498a71f40fbe0eb361881657012db171d9f",
+      "source": {
+        "revision": "36e1866fe6ee8c99b193537974b13106a7c9e412",
+        "path": "README.md",
+        "sha256": "7137bbdb06ec05e4af4d97538dee5734afc952d5bbfdd321cc8335535b0d7872",
+        "authors": [
+          "Oswin Aichholzer",
+          "Ruy Fabila-Monroy",
+          "David Flores-Peñaloza",
+          "Thomas Hackl",
+          "Clemens Huemer",
+          "Jorge Urrutia"
+        ],
+        "locator": "Open Problem Garden 2435, Conjecture",
+        "prior_credit": "Aichholzer, Fabila-Monroy, Flores-Peñaloza, Hackl, Huemer and Urrutia stated Conjecture 1 at CCCG 2008. The Garden post is by mdevos. The positive constant and sufficiently large order express the asymptotic lower bound."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there an absolute constant c > 0 and an integer N such that, for every n ≥ N, every set of n points in the real plane with no three collinear and every red-blue coloring of those points determine at least c n² monochromatic empty triangles?",
+          "title": "A quadratic lower bound for monochromatic empty triangles in two-colored point sets",
+          "value": "This asks whether requiring an empty interior still permits a uniform quadratic lower bound. The corresponding bound allowing one interior point is known."
+        },
+        "zh": {
+          "statement": "是否存在常数 c > 0 和整数 N，使得对任意 n ≥ N，实平面上任意无三点共线的 n 个点经过任意红蓝二染色后，至少确定 c n² 个单色空三角形？",
+          "title": "二色平面点集中单色空三角形的二次下界猜想",
+          "value": "允许一个内点时已知有二次下界。要求内部完全为空后，能否保留这一量级？"
+        }
+      }
+    }
+  }
 }
