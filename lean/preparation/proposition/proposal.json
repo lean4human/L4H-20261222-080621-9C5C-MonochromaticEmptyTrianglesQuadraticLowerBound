@@ -1,0 +1,122 @@
+{
+  "clauses": [
+    {
+      "excerpt": "fixed constant",
+      "id": "constant",
+      "lean_fragment": "∃ c : ℝ, 0 < c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "points in general position",
+      "id": "plane",
+      "lean_fragment": "∀ X : Finset (ℝ × ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "general position",
+      "id": "position",
+      "lean_fragment": "¬ Collinear ℝ (T : Set (ℝ × ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2-colored",
+      "id": "color",
+      "lean_fragment": "∀ color : (ℝ × ℝ) → Bool",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "triangles",
+      "id": "triple",
+      "lean_fragment": "T ⊆ X ∧ T.card = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "monochromatic",
+      "id": "same",
+      "lean_fragment": "∃ b : Bool, ∀ x ∈ T, color x = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "empty triangles",
+      "id": "empty",
+      "lean_fragment": "∩ convexHull ℝ (T : Set (ℝ × ℝ)) = (T : Set (ℝ × ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "cn^2",
+      "id": "bound",
+      "lean_fragment": "c * (X.card : ℝ) ^ 2 ≤ (triangles.ncard : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-36e1866fe6ee8c99b193537974b13106a7c9e412",
+  "reading": {
+    "en": {
+      "contribution": "This asks whether requiring an empty interior still permits a uniform quadratic lower bound. The corresponding bound allowing one interior point is known.",
+      "credit": "Aichholzer, Fabila-Monroy, Flores-Peñaloza, Hackl, Huemer and Urrutia stated Conjecture 1 at CCCG 2008. The Garden post is by mdevos. The positive constant and sufficiently large order express the asymptotic lower bound.",
+      "motivation": "Can every two-coloring be forced to contain quadratically many empty triangles of a single color per triangle?",
+      "statement": "Are there an absolute constant c > 0 and an integer N such that, for every n ≥ N, every set of n points in the real plane with no three collinear and every red-blue coloring of those points determine at least c n² monochromatic empty triangles?",
+      "title": "A quadratic lower bound for monochromatic empty triangles in two-colored point sets"
+    },
+    "zh": {
+      "contribution": "允许一个内点时已知有二次下界。要求内部完全为空后，能否保留这一量级？",
+      "credit": "Aichholzer、Fabila-Monroy、Flores-Peñaloza、Hackl、Huemer 和 Urrutia 在 CCCG 2008 提出猜想 1。原帖由 mdevos 发布。这里按渐近下界明确要求常数为正且点数充分大。",
+      "motivation": "任意二染色下，单色空三角形的数量能否保证达到二次量级？",
+      "statement": "是否存在常数 c > 0 和整数 N，使得对任意 n ≥ N，实平面上任意无三点共线的 n 个点经过任意红蓝二染色后，至少确定 c n² 个单色空三角形？",
+      "title": "二色平面点集中单色空三角形的二次下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-080621-9C5C-MonochromaticEmptyTrianglesQuadraticLowerBound",
+  "review_scope": {
+    "boundary_cases": "The threshold N is chosen before the set and coloring. For three noncollinear points colored red, blue, blue the count is zero. The asymptotic formulation is explicit in the conference result and explained in Garden comment 6785.",
+    "correspondence": {
+      "conclusion": "Are there an absolute constant c > 0 and an integer N such that, for every n ≥ N, every set of n points in the real plane with no three collinear and every red-blue coloring of those points determine at least c n² monochromatic empty triangles?",
+      "correspondence": "The global Boolean function is used only on the given set. Any two-color assignment on that finite set extends to the plane. The set being counted lies in its finite power set. Each unordered triple is counted once. Intersecting with the whole point set excludes points of both colors.",
+      "definitions": "An empty triangle is an unordered triple whose closed convex hull contains no other point of the given set, of either color. A monochromatic triangle has three vertices of one color. The constants are uniform over all point sets and colorings.",
+      "hypotheses": "The threshold N is chosen before the set and coloring. For three noncollinear points colored red, blue, blue the count is zero. The asymptotic formulation is explicit in the conference result and explained in Garden comment 6785.",
+      "reviewer": "site-review-l_X715TGsTiinsxB23oCluS-ePviMV1LXVX8UPx22W0",
+      "scope": "The constants are independent of the point set and coloring. The lower bound counts both colors together. No triangle containing an additional point is counted.",
+      "source_statement": "Are there an absolute constant c > 0 and an integer N such that, for every n ≥ N, every set of n points in the real plane with no three collinear and every red-blue coloring of those points determine at least c n² monochromatic empty triangles?"
+    },
+    "dependencies": "Mathlib finite sets and set cardinality, the real plane, collinearity, convex hulls and real powers.",
+    "domains": "An empty triangle is an unordered triple whose closed convex hull contains no other point of the given set, of either color. A monochromatic triangle has three vertices of one color. The constants are uniform over all point sets and colorings.",
+    "nonvacuity": "Arbitrarily large sets in general position exist, for instance distinct points on a parabola. Both colors are available for each point.",
+    "preparer": "site-publication-36e1866fe6ee8c99b193537974b13106a7c9e412",
+    "reviewer": "site-review-l_X715TGsTiinsxB23oCluS-ePviMV1LXVX8UPx22W0",
+    "source_sha256": "7137bbdb06ec05e4af4d97538dee5734afc952d5bbfdd321cc8335535b0d7872",
+    "target_digest": "79e7421e4a42e3501e14c8824cf5a498a71f40fbe0eb361881657012db171d9f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oswin Aichholzer",
+      "Ruy Fabila-Monroy",
+      "David Flores-Peñaloza",
+      "Thomas Hackl",
+      "Clemens Huemer",
+      "Jorge Urrutia"
+    ],
+    "locator": "Open Problem Garden 2435, Conjecture",
+    "path": "README.md",
+    "prior_credit": "Aichholzer, Fabila-Monroy, Flores-Peñaloza, Hackl, Huemer and Urrutia stated Conjecture 1 at CCCG 2008. The Garden post is by mdevos. The positive constant and sufficiently large order express the asymptotic lower bound.",
+    "revision": "36e1866fe6ee8c99b193537974b13106a7c9e412",
+    "sha256": "7137bbdb06ec05e4af4d97538dee5734afc952d5bbfdd321cc8335535b0d7872"
+  },
+  "source_digest": "7137bbdb06ec05e4af4d97538dee5734afc952d5bbfdd321cc8335535b0d7872",
+  "sources": {
+    "README.md": {
+      "sha256": "7137bbdb06ec05e4af4d97538dee5734afc952d5bbfdd321cc8335535b0d7872"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.Hull\nimport Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Data.Set.Card\n\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ X : Finset (ℝ × ℝ), N ≤ X.card →\n    (∀ T : Finset (ℝ × ℝ), T ⊆ X → T.card = 3 → ¬ Collinear ℝ (T : Set (ℝ × ℝ))) →\n    ∀ color : (ℝ × ℝ) → Bool,\n      let triangles := {T : Finset (ℝ × ℝ) | T ⊆ X ∧ T.card = 3 ∧\n        (∃ b : Bool, ∀ x ∈ T, color x = b) ∧\n        (X : Set (ℝ × ℝ)) ∩ convexHull ℝ (T : Set (ℝ × ℝ)) = (T : Set (ℝ × ℝ))}\n      c * (X.card : ℝ) ^ 2 ≤ (triangles.ncard : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "79e7421e4a42e3501e14c8824cf5a498a71f40fbe0eb361881657012db171d9f"
+  },
+  "target_id": "proposition"
+}
